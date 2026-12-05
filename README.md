@@ -1,7 +1,15 @@
 # Chlamydia and syphilis forecasting prototype
 
 A research prototype of a forecasting framework for chlamydia and primary and
-secondary (P&S) syphilis in U.S. states. Author: Joseph Egbemhenghe.
+secondary (P&S) syphilis in U.S. states, following the research plan of
+Joseph Egbemhenghe.
+
+How it was built: the code and documents in this repository were written by
+Claude, an AI coding assistant, in sessions run from the Suttainlabs account
+in November and December 2026. The commit history records this. The design
+follows the four parts of the research plan; the modelling choices listed as
+assumptions in `REPORT.md` have not yet been reviewed or set by the
+researcher.
 
 The design has four parts, each a module:
 

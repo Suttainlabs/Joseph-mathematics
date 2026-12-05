@@ -1,6 +1,8 @@
 # A hybrid transmission-model and machine-learning forecaster for chlamydia and syphilis in U.S. states: prototype and backtest
 
-Joseph Egbemhenghe. Draft of 18 November 2026. Version 2.
+Prototype for the research plan of Joseph Egbemhenghe. Draft of 5 December
+2026, version 2.1. Code and text written by Claude, an AI coding assistant;
+see the commit history. Not yet reviewed by the researcher.
 
 ## Summary
 
@@ -148,7 +150,42 @@ caseload. Targeting averts 0.5% more modelled chlamydia cases and 1.4% more
 syphilis cases than an even 10% everywhere. Under these assumptions targeting
 by state makes little difference.
 
-## 6. Limitations
+## 6. Why the intervention results cannot yet be trusted
+
+The research plan's purpose is to rank interventions by infections prevented
+per dollar. The prototype cannot do that credibly yet, and the reason is
+structural, not a coding gap.
+
+Reported incidence is low: about 0.45% of the population per year for
+chlamydia and 0.012% for P&S syphilis. In a compartmental model where
+infection is spread evenly, an endemic level that low is only possible when
+the reproduction number is almost exactly 1. Any sustained change in the
+treatment or contact rate then pushes the modelled epidemic toward
+extinction, which is why a 30% faster treatment rate removes 96% of modelled
+Texas syphilis by 2029.
+
+On 5 December 2026 a two-group version was tried: 10% of the population with
+ten times the partner-change rate, proportionate mixing, and a prophylaxis
+lever acting on that group. It did not fix the problem. With the same Texas
+data, a 30% faster treatment rate still cut modelled chlamydia by 66% and
+syphilis by 95% within five years. The high-activity group was nowhere near
+saturated, so the model stayed at the threshold. That version was not kept.
+
+What would fix it is a modelling decision and data that the prototype does
+not have:
+
+- true prevalence, including undiagnosed infection (for chlamydia, national
+  survey estimates by age and sex), so the model is calibrated to infections
+  and not only to reported cases;
+- a high-activity group defined from behavioural data and small enough to
+  carry high prevalence, with a justified mixing pattern;
+- sourced efficacy and unit cost for each intervention (screening, partner
+  services, condoms, doxycycline prophylaxis).
+
+Until then the dashboard labels scenarios as direction only, and no
+cost-effectiveness figures are produced.
+
+## 7. Limitations
 
 - Twelve annual points per state. The learner has a few hundred training rows.
 - No sex, age or sexual-network structure, and no separation of screening
